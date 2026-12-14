@@ -7,6 +7,13 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parent
 FILES = {
     "index.html",
+    "winters.html",
+    "winters.css",
+    "winters.js",
+    "data/north.webp",
+    "data/season.bin",
+    "data/winter-tracks.bin",
+    "data/winters.json",
     "franklin.css",
     "franklin.js",
     "ocean.js",

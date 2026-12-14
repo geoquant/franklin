@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Two winters · Franklin</title>
+    <link rel="stylesheet" href="franklin.css" />
+    <link rel="stylesheet" href="winters.css" />
+  </head>
+  <body>
+    <canvas
+      id="sea"
+      hidden
+      aria-label="Illustrated ship and floes. Ice density reflects the modern monthly average."
+    ></canvas>
+    <canvas
+      id="map"
+      aria-label="Two simulated tracks and the changing seasonal ice cover in the Canadian Arctic"
+    ></canvas>
+    <div id="shade"></div>
+    <header>
+      <a id="home" href="index.html" aria-label="Franklin, return to the one-summer study"
+        ><svg width="38" height="38" viewBox="-21 -21 42 42" fill="none" stroke="currentColor">
+          <circle r="15" opacity=".65" />
+          <path d="M0 -21 3 -3 20 0 3 3 0 20 -3 3 -20 0 -3 -3Z M-11 -11 11 11 M-11 11 11 -11" />
+          <path d="M0 -21 0 0 3 -3Z M0 20 0 0 -3 3Z" fill="currentColor" /></svg
+        >Franklin</a
+      >
+      <nav><button id="notes">Witnesses</button><button id="view" disabled>Sea level</button></nav>
+    </header>
+    <main>
+      <div class="over">1848 – 1850 · Two winters</div>
+      <h1 id="title">Carried north</h1>
+      <p id="story">Loading two winters of drift…</p>
+      <div id="panel" hidden>
+        <label for="rule">Compare with</label
+        ><select id="rule">
+          <option value="1">No open-water current</option>
+          <option value="2">Stationary pack ice</option>
+          <option value="3">No motion Nov–May</option>
+        </select>
+        <div id="readout"><span id="gold"></span><span id="blue"></span></div>
+        <div id="actions">
+          <button id="case">Choose trial</button><button id="winter">Follow both winters →</button>
+        </div>
+      </div>
+    </main>
+    <div id="tools">
+      <button id="plus" aria-label="Zoom in">+</button
+      ><button id="minus" aria-label="Zoom out">−</button
+      ><button id="fit" aria-label="Recenter view">◎</button>
+    </div>
+    <div id="legend"><button id="arrows" disabled>Water flow</button><span id="season"></span></div>
+    <footer>
+      <div class="time">
+        <button id="play" aria-label="Play" disabled>▶</button><span id="date"></span
+        ><button id="speed" aria-label="Change playback speed">1×</button>
+      </div>
+      <div class="scrub">
+        <input
+          aria-label="Simulation date"
+          id="clock"
+          disabled
+          type="range"
+          min="0"
+          max="892"
+          value="120"
+        />
+        <div><span>Apr ’48</span><span>Jan ’49</span><span>Jan ’50</span><span>Oct ’50</span></div>
+      </div>
+      <button id="restart" aria-label="Rewind to 22 April 1848">↺</button>
+    </footer>
+    <dialog id="settings" aria-labelledby="settingsTitle">
+      <button class="close" aria-label="Close settings">×</button>
+      <div class="over">162 matched trials</div>
+      <h2 id="settingsTitle">The starting rules</h2>
+      <p>
+        Each pair uses the same starting point, wind, ice threshold and shore rule. All dates below
+        are assumptions, not sightings.
+      </p>
+      <form method="dialog">
+        <label
+          >Starting bearing from the reported landing<select name="bearing">
+            <option>326.25</option>
+            <option>337.5</option>
+            <option>348.75</option>
+          </select></label
+        >
+        <label
+          >First possible movement in 1848<select name="release">
+            <option value="0">22 April</option>
+            <option value="90">21 July</option>
+            <option value="132">1 September</option>
+          </select></label
+        >
+        <label
+          >Follow the ice above this cover<select name="threshold">
+            <option value="0.5">50%</option>
+            <option value="0.75">75%</option>
+            <option value="0.9">90%</option>
+          </select></label
+        >
+        <label
+          >Wind speed transferred in open water<select name="leeway">
+            <option value="0">0%</option>
+            <option value="0.01">1%</option>
+            <option value="0.02">2%</option>
+          </select></label
+        >
+        <label
+          >At the coast<select name="wait">
+            <option value="true">Wait for a clear step</option>
+            <option value="false">Stop for good</option>
+          </select></label
+        >
+        <div id="actionsForm">
+          <button type="submit">Compare pair</button
+          ><button id="reset" type="button">Original pair</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="record" aria-labelledby="field">
+      <button class="close" aria-label="Close evidence">×</button>
+      <div class="over">The written record</div>
+      <h2 id="field">What did they see?</h2>
+      <h3>Was anyone aboard?</h3>
+      <p>
+        In 1879, Ikinnelikpatolok recalled a body in a bunk. He described tracks on land, not on the
+        sea ice or snowy deck. Gilder recorded this through interpreters. A later account of sails
+        set retells the same encounter. They are not two sightings.
+      </p>
+      <a
+        href="https://www.gutenberg.org/cache/epub/6594/pg6594-images.html#id00125"
+        target="_blank"
+        rel="noopener"
+        >Read Gilder’s account ↗</a
+      >
+      <h3>Did the ships travel together?</h3>
+      <p>
+        Uchyuneiu’s account, published by Amundsen, describes a ship found in winter. The finders
+        did not know what happened to the other. Neither the ship’s name nor its path is established
+        here. A returning party could have been aboard without steering.
+      </p>
+      <a
+        href="https://www.canadianmysteries.ca/sites/franklin/archive/text/Uchyuneiu_en.htm"
+        target="_blank"
+        rel="noopener"
+        >Read the recorded account ↗</a
+      >
+      <h3>Could a ship move in winter?</h3>
+      <p>
+        McClintock’s icebound <i>Fox</i> moved in Baffin Bay in December 1857. Two years later
+        Hobson described grounded ice well offshore near King William Island. Both drift and local
+        arrest are plausible; neither account measures the motion of <i>Terror</i>.
+      </p>
+      <button id="testWinter">Compare moving and frozen winters →</button>
+      <h3>What the chart shows</h3>
+      <p>
+        Gold follows moving ice in dense pack, otherwise currents plus wind. Blue changes one rule.
+        Distances refer to the bay mouth, not the wreck. A track ends at the study boundary. Tracks
+        are daily snapshots of six-hour calculations. The alternative three-hour run is in the
+        results.
+      </p>
+      <p>
+        The opening comparison covers 108 pairs released by 20 August, before any exits. The
+        two-winter example was chosen afterwards to show winter motion. The actual 1848 ice
+        conditions are unknown. The 1993–2016 monthly averages repeat; only reconstructed winds vary
+        by year.
+      </p>
+      <a
+        href="https://github.com/geoquant/franklin/blob/main/WINTERS.md"
+        target="_blank"
+        rel="noopener"
+        >Results, methods and sources ↗</a
+      >
+      <p class="credit">
+        Generated using E.U. Copernicus Marine Service Information;
+        <a href="https://doi.org/10.48670/moi-00021">10.48670/moi-00021</a>. Copernicus Marine
+        Environment Monitoring Service · NOAA 20CRv3 · GSHHG 2.3.7. Not for navigation.
+      </p>
+    </dialog>
+    <script type="module" src="winters.js"></script>
+  </body>
+</html>

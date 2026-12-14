@@ -1,7 +1,20 @@
 # Only reviewed source and derived outputs belong here.
 /*
 !/.gitignore
+!/.gitattributes
 !/README.md
+!/WINTERS.md
+!/CURRENTS.md
+!/RECORDS.md
+!/TESTIMONY.md
+!/marine.py
+!/marine.json
+!/winters.py
+!/winter_check.py
+!/winters.html
+!/winters.js
+!/winters.css
+!/winters.jpg
 !/HISTORY.md
 !/COAST.md
 !/METHOD.md
@@ -27,6 +40,10 @@
 !/data/
 /data/*
 !/data/land.png
+!/data/north.webp
+!/data/winters.json
+!/data/season.bin
+!/data/winter-tracks.bin
 !/texture.py
 !/data/strait.webp
 !/deck.jpg

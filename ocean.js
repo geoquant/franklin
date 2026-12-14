@@ -280,7 +280,9 @@ export function createOcean(canvas) {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
   }
-  function render(time, k) {
+  function render(time, k, cover = 1) {
+    ice.count = Math.round(2300 * cover);
+    light.intensity = 1.3 + 1.15 * cover;
     uniforms.time.value = time;
     ship.rotation.x = Math.sin(time * 0.57) * 0.012;
     ship.position.y = Math.sin(time * 0.63) * 0.075;

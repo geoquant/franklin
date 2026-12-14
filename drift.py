@@ -38,6 +38,12 @@ PRIOR = {
 
 def winds(year=1848):
     start, digests = {1848: (152, DIGESTS), 1847: (151, PRIOR)}[year]
+    return wind_days(year, digests, start, DAYS, "06-01", "09-30")
+
+
+def wind_days(year, digests, start, count, first, last, east=-92, north=73):
+    lat = slice(155, north + 91)
+    lon = slice(252, east + 361)
     fields = []
     for var, digest in digests.items():
         name = f"{var}.10m.{year}.nc"
@@ -62,13 +68,13 @@ def winds(year=1848):
             raise ValueError("Check the source revision for " + name)
         with Dataset(path) as d:
             t = d["time"]
-            assert str(num2date(t[start], t.units))[:10] == f"{year}-06-01"
-            assert str(num2date(t[start + DAYS - 1], t.units))[:10] == f"{year}-09-30"
-            assert np.all(d["lat"][155:164] == np.arange(65, 74)) and np.all(
-                d["lon"][252:269] == np.arange(252, 269)
+            assert str(num2date(t[start], t.units))[:10] == f"{year}-{first}"
+            assert str(num2date(t[start + count - 1], t.units))[:10] == f"{year}-{last}"
+            assert np.all(d["lat"][lat] == np.arange(65, north + 1)) and np.all(
+                d["lon"][lon] == np.arange(252, east + 361)
             )
             assert d[var].units == "m/s"
-            field = d[var][start : start + DAYS, 155:164, 252:269]
+            field = d[var][start : start + count, lat, lon]
             assert not np.ma.getmaskarray(field).any() and np.isfinite(field).all()
             fields.append(np.asarray(field, dtype=float))
     return np.stack(fields, axis=-1)

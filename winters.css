@@ -1,0 +1,294 @@
+#home {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+main {
+  top: 45%;
+  width: min(34vw, 460px);
+}
+main h1 {
+  font-size: clamp(43px, 5.05vw, 96px);
+}
+main p {
+  font-size: clamp(15px, 1.1vw, 19px);
+  max-width: 38ch;
+  margin-bottom: 20px;
+}
+#panel {
+  pointer-events: auto;
+}
+label {
+  display: block;
+  font-size: 14px;
+  color: #deecf1;
+}
+main label {
+  font:
+    11px ui-monospace,
+    monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+select {
+  color: inherit;
+  font: inherit;
+  border: 1px solid #c9e9fe61;
+  border-radius: 8px;
+  background: #061e2dec;
+  padding: 10px 12px;
+  max-width: 100%;
+  margin: 5px 0;
+  cursor: pointer;
+}
+#rule {
+  width: min(310px, 100%);
+}
+#readout {
+  display: grid;
+  gap: 4px;
+  margin: 10px 0 19px;
+  font-size: 14px;
+  text-shadow: 0 1px 3px #041726;
+  font-variant-numeric: tabular-nums;
+}
+#readout span:before {
+  display: inline-block;
+  content: "";
+  width: 18px;
+  margin-right: 9px;
+  vertical-align: middle;
+  border-top: 2px solid;
+}
+#readout #blue:before {
+  border-top-style: dashed;
+}
+#gold {
+  color: var(--gold);
+}
+#blue {
+  color: var(--aqua);
+}
+#legend {
+  gap: 14px;
+}
+#arrows,
+#actionsForm button,
+#testWinter {
+  border: var(--edge);
+  border-radius: 22px;
+  padding: 6px 13px;
+  background: #081e2ce6;
+  pointer-events: auto;
+}
+#arrows {
+  font: 13px system-ui;
+  text-transform: none;
+  letter-spacing: 0;
+}
+#legend #season:before {
+  display: none;
+}
+.deck #panel,
+.deck #arrows,
+.deck .over {
+  display: none;
+}
+.deck #legend {
+  bottom: 13%;
+}
+.scrub div {
+  display: block;
+}
+.scrub span {
+  position: absolute;
+}
+.scrub span:nth-child(2) {
+  left: 28.5%;
+  transform: translateX(-50%);
+}
+.scrub span:nth-child(3) {
+  left: 69.4%;
+  transform: translateX(-50%);
+}
+.scrub span:last-child {
+  right: 0;
+}
+.close {
+  position: sticky;
+  top: 0;
+  float: right;
+  border-radius: 50%;
+  background: #183448;
+  font-size: 25px;
+}
+form select {
+  width: 100%;
+  margin-bottom: 16px;
+}
+#actionsForm {
+  display: flex;
+  gap: 10px;
+}
+#actionsForm button:first-child {
+  background: var(--gold);
+  color: #081e2c;
+}
+.credit {
+  margin-top: 24px;
+  font-size: 12px;
+}
+#testWinter {
+  font-size: 14px;
+  color: var(--gold);
+}
+select:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+@media (max-width: 1050px) {
+  #actions button {
+    font-size: 12px;
+    padding: 0 10px;
+  }
+  main {
+    width: 38vw;
+  }
+  #legend {
+    font-size: 10px;
+  }
+}
+@media (max-width: 760px) {
+  main {
+    top: auto;
+    bottom: calc(14% + 49px);
+    width: calc(100% - 36px);
+  }
+  main h1 {
+    font-size: 32px;
+    margin: 6px 0;
+  }
+  main p {
+    font-size: 14px;
+    line-height: 1.35;
+    margin-bottom: 6px;
+    max-width: none;
+  }
+  #rule {
+    font-size: 14px;
+    max-width: 77%;
+    padding: 6px 8px;
+    margin: 0;
+  }
+  main label {
+    display: none;
+  }
+  #readout {
+    font-size: 12px;
+    margin: 7px 0;
+    gap: 3px;
+  }
+  #legend {
+    bottom: 13%;
+    font-size: 9px;
+    gap: 8px;
+  }
+  #arrows {
+    min-height: 33px;
+    font-size: 11px;
+    padding: 0 9px;
+  }
+  #tools {
+    top: 18%;
+  }
+  #shade {
+    background: linear-gradient(
+      #01131faa,
+      transparent 12%,
+      transparent 32%,
+      #041524c9 48%,
+      #041524 70%
+    );
+  }
+  #actions button {
+    min-height: 34px;
+  }
+  #home {
+    gap: 6px;
+  }
+  body.deck main {
+    bottom: 19%;
+  }
+  #actionsForm button {
+    font-size: 14px;
+  }
+}
+@media (max-height: 720px) and (max-width: 760px) {
+  .over,
+  main h1 {
+    display: none;
+  }
+  #actions button {
+    font-size: 11px;
+    padding: 0 8px;
+  }
+  #readout {
+    font-size: 11px;
+  }
+  main p {
+    font-size: 12px;
+  }
+  main {
+    bottom: calc(13% + 43px);
+  }
+  #tools {
+    top: 16%;
+  }
+  #home svg {
+    display: none;
+  }
+  #legend {
+    letter-spacing: 0;
+  }
+  body.deck main h1 {
+    display: block;
+  }
+}
+@media (max-height: 540px) {
+  #legend {
+    display: none;
+  }
+  main {
+    width: 43vw;
+    bottom: 55px;
+    top: auto;
+    transform: none;
+  }
+  main h1,
+  main label {
+    display: none;
+  }
+  #readout {
+    margin: 4px 0;
+    font-size: 11px;
+  }
+  #actions button {
+    min-height: 29px;
+    padding: 0 6px;
+    font-size: 10px;
+  }
+  main p {
+    font-size: 12px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+  #rule {
+    font-size: 12px;
+    padding: 3px;
+  }
+  #tools {
+    top: 25%;
+  }
+}

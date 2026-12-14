@@ -1,5 +1,6 @@
 """Illustrated surface: only the land/sea boundary is geographic. Not imagery."""
 
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -24,7 +25,8 @@ def field(start, layers, ratio):
     return sum(noise(start / 2**i) * (ratio**i) for i in range(layers))
 
 
-land = np.array(Image.open(root / "land.png")) > 0
+wide = "--winter" in sys.argv
+land = np.array(Image.open(root / ("winter-land.png" if wide else "land.png"))) > 0
 # Distance field to catch coast light; non-square pixels on this local projection.
 distance = (nd.distance_transform_edt(~land) - nd.distance_transform_edt(land)).astype(
     "f"
@@ -71,4 +73,6 @@ for k, (o, b, m, w) in enumerate(
     image[:, :, k] = np.clip(
         np.where(land, m + light * (w - m), o + sea * b + ice**2 * 24), 0, 255
     )
-Image.fromarray(image).save(root / "strait.webp", quality=87)
+Image.fromarray(image).save(
+    root / ("north.webp" if wide else "strait.webp"), quality=82 if wide else 87
+)

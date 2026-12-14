@@ -136,6 +136,7 @@ function show(modeNext, index = 0) {
     );
     button("Test the near miss   →", () => show("audit", 0), "active");
     button("Rewind to 1847", () => show("prior"));
+    button("Two winters  →", () => location.assign("winters.html"));
     legend([
       [gold, "Closest track"],
       [blue, "Wait at shore"],

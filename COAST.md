@@ -38,6 +38,10 @@ The output rereads as valid, non-overlapping polygon parts forming a valid Multi
 68.76 ...............................##
 ```
 
+## Wider winter chart
+
+The two-winter screen uses the same source and polygon clipping function with bounds `[-108, 65, -78, 79]`. The summer GeoJSON and hash below are unchanged. `python winters.py` rasterizes the wider coast to a local `data/winter-land.png`; `python texture.py --winter` builds `data/north.webp`. That shaded coastline and its depiction in `winters.jpg` are distributed on the same LGPL terms below. Ocean fields and the experiment have [separate provenance](WINTERS.md).
+
 ## Reproduction and attribution
 
 Run `python coast.py` from this directory. The source archive and intermediate `coast.geojson` stay in `~/.local/share/franklin/sources/`. `data/land.png` is a rasterization of the clipped polygons, and `data/strait.webp` adds illustrative surface shading. Both images are distributed under the same LGPL-3.0-or-later terms; see `vendor/COPYING.LESSER` and `vendor/COPYING`. Rebuild with `coast.py`, `drift.py` and `texture.py`. Tested with Python 3.12.12, pyshp 3.1.14, Shapely 2.2.0 / GEOS 3.14.1. The script uses the cached archive or downloads it with curl if absent, verifies SHA-256, selects `GSHHS_shp/h/GSHHS_h_L1.shp`, clips to the box, splits multipart outputs and orients exteriors counterclockwise. Repeated builds here were byte-identical; GEOS versions may change ordering or last digits.

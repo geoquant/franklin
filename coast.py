@@ -19,7 +19,7 @@ SHA256 = "8dbbe7e071e77e9e75f2d639239099ebca8d5c16d6a07df8169729d49f15cf41"
 BOUNDS = (-108, 65, -92, 73)
 
 
-def polygons():
+def polygons(bounds=BOUNDS):
     HERE.mkdir(mode=0o700, parents=True, exist_ok=True)
     if not ARCHIVE.exists():
         subprocess.run(
@@ -47,9 +47,9 @@ def polygons():
         raise ValueError(f"Bad SHA256; remove {ARCHIVE} and retry")
     with zipfile.ZipFile(ARCHIVE) as z:
         shp = io.BytesIO(z.read("GSHHS_shp/h/GSHHS_h_L1.shp"))
-    region = box(*BOUNDS)
+    region = box(*bounds)
     with shapefile.Reader(shp=shp) as reader:
-        for record in reader.iterShapes(bbox=BOUNDS):
+        for record in reader.iterShapes(bbox=bounds):
             clipped = shape(record.__geo_interface__).intersection(region)
             for part in shapely.get_parts(clipped):
                 if part.geom_type == "Polygon" and not part.is_empty:
