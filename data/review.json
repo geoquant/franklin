@@ -1,0 +1,50 @@
+[
+  {
+    "title": "Starting position",
+    "votes": 2,
+    "other": 642,
+    "label": "Bearing 326.25°",
+    "question": "How much depends on reading the note’s bearing literally?",
+    "test": "Shift the bearing half a compass point west. Keep the distance from the landing fixed. This tests one part of the request, not the proposal to start at the cairn on land."
+  },
+  {
+    "title": "Release date",
+    "votes": 2,
+    "other": 867,
+    "label": "Release 8 June",
+    "question": "What if the ice stayed fixed one week longer?",
+    "test": "Move the assumed start from 1 June to 8 June. The crew left the ships in April; the date when the ships could move is unknown."
+  },
+  {
+    "title": "Wind direction",
+    "votes": 2,
+    "other": 2112,
+    "label": "Wind rotated 90°",
+    "question": "Would a deliberately wrong wind direction do as well?",
+    "test": "Rotate the model wind clockwise by a quarter turn. This negative control tests sensitivity, not the size of real wind errors."
+  },
+  {
+    "title": "Shore contact",
+    "votes": 2,
+    "other": 222,
+    "label": "Stop at shore",
+    "question": "Should a track resume after hitting the coast?",
+    "test": "Stop at the last clear position instead of waiting for a clear step. This tests the mapped shore rule, not whether an icebound ship could actually break free."
+  },
+  {
+    "title": "The endpoint",
+    "votes": 1,
+    "other": 852,
+    "label": "End of season",
+    "question": "Does a close approach last?",
+    "test": "Compare the closest fix with the final fix. The approach circle reaches outside the bay and was never a test of entry. The narrower entrance line is a separate check."
+  },
+  {
+    "title": "Wind response",
+    "votes": 1,
+    "other": 849,
+    "label": "Response 2%",
+    "question": "What happens at the familiar two per cent rule?",
+    "test": "Reduce the fraction of wind speed transferred to the ship from 2.5% to 2%. Keep the direction fixed for this comparison. Real ice need not follow the wind directly."
+  }
+]

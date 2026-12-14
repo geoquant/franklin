@@ -1,0 +1,44 @@
+[
+  {
+    "hours": 1,
+    "approaches": [],
+    "crossings": [],
+    "ends": [],
+    "closest": 18.57,
+    "trials": 1260
+  },
+  {
+    "hours": 3,
+    "approaches": [],
+    "crossings": [],
+    "ends": [],
+    "closest": 14.45,
+    "trials": 1260
+  },
+  {
+    "hours": 6,
+    "approaches": [
+      853
+    ],
+    "crossings": [],
+    "ends": [],
+    "closest": 4.91,
+    "trials": 1260
+  },
+  {
+    "hours": 12,
+    "approaches": [],
+    "crossings": [],
+    "ends": [],
+    "closest": 14.61,
+    "trials": 1260
+  },
+  {
+    "hours": 24,
+    "approaches": [],
+    "crossings": [],
+    "ends": [],
+    "closest": 14.35,
+    "trials": 1260
+  }
+]
